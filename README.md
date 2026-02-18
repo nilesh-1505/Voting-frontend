@@ -1,16 +1,199 @@
-# React + Vite
+🔐 Secure Online Voting System
+(Advanced Research-Oriented Architecture)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A cryptographically secure, time-locked, multi-role online voting platform designed to ensure:
 
-Currently, two official plugins are available:
+🕵️ Voter anonymity
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🧾 Vote integrity & verifiability
 
-## React Compiler
+🔑 Strong multi-factor authentication
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+📜 Tamper-proof audit trail
 
-## Expanding the ESLint configuration
+⏳ 24-hour delayed result revelation using controlled decryption
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+🏗️ High-Level Architecture
+Frontend (React)
+        ↓
+Spring Boot API Gateway
+        ↓
+Authentication & Cryptography Layer
+        ↓
+Encrypted Database (MySQL)
+        ↓
+Time-Locked Decryption Engine
+
+
+Optional Enhancement
+
+⛓️ Blockchain-based vote hash ledger for public verifiability
+
+🔑 Multi-Factor Authentication (MFA)
+Authentication Pipeline
+
+Voter ID Scan
+
+4-Digit Secure PIN
+
+Biometric Simulation
+
+Fingerprint template hash match
+
+Iris pattern hash match
+
+Security Design
+
+PIN stored using BCrypt hashing
+
+Biometric templates stored as SHA-256 hashes
+
+JWT issued only after triple verification
+
+Example JWT payload:
+
+{
+  "sub": "voterId",
+  "role": "VOTER",
+  "exp": "timestamp"
+}
+
+🔐 End-to-End Encryption Model
+Layered Encryption (Research-Grade)
+
+Layer 1 – Client-Side RSA Encryption
+
+EncryptedVote1 = RSA(PublicKey_EC, CandidateID)
+
+
+Layer 2 – Server-Side AES-256 Encryption
+
+EncryptedVote2 = AES-256(EncryptedVote1, SessionKey)
+
+
+Layer 3 – Database Encryption
+
+MySQL column-level encryption
+
+⏳ 24-Hour Time-Locked Decryption
+
+Votes remain fully encrypted after casting
+
+AES keys encrypted with Election Commission RSA public key
+
+Private key secured using:
+
+🔐 Secure vault or
+
+🧩 Shamir’s Secret Sharing
+
+After 24 Hours
+
+Multi-party admin unlock
+
+Sequential decryption
+
+Result computation
+
+🕵️ Blind Signature Protocol (Voter Anonymity)
+Goal
+
+Allow eligibility verification without revealing the actual vote.
+
+Flow
+
+Voter blinds vote → BlindedVote
+
+EC signs blinded vote → SignedBlindedVote
+
+Voter unblinds → SignedVote
+
+Anonymous vote submission
+
+Result
+
+✔ EC verifies voter eligibility
+
+✔ EC cannot link voter to vote
+
+👥 Role-Based Dashboard
+🗳️ Voter
+
+Authenticate securely
+
+Cast encrypted vote
+
+View confirmation hash
+
+🛡️ Admin (Election Commission)
+
+Manage election lifecycle
+
+Trigger time-lock release
+
+View decrypted results
+
+👁️ Observer
+
+Access audit logs
+
+Verify vote integrity
+
+View blockchain ledger (optional)
+
+📜 Audit Trail Logging
+Field	Purpose
+voter_hash	Anonymized identity
+timestamp	Voting time
+IP_hash	SHA-256 hashed IP
+action	LOGIN / VOTE_CAST
+vote_hash	Integrity proof
+
+Properties
+
+Write-only
+
+Append-only
+
+Tamper-evident via hash chaining
+
+⛓️ Optional Blockchain Simulation Layer
+Block Structure
+Block {
+    vote_hash,
+    previous_block_hash,
+    timestamp,
+    merkle_root
+}
+
+Benefits
+
+Tamper detection
+
+Transparent auditability
+
+Strong research publication value
+
+Possible Implementations
+
+Hyperledger Fabric (advanced)
+
+Custom SHA-256 chained ledger (lightweight)
+
+🛠️ Technology Stack
+Layer	Technology	Purpose
+UI	React	Secure component-based interface
+Backend	Spring Boot	Enterprise-grade API & security
+Auth	JWT + Spring Security	Role-based access control
+Cryptography	Java AES / RSA	Strong encryption primitives
+Database	MySQL	Structured encrypted storage
+Optional	Blockchain Simulation	Public verifiability
+🚀 Future Enhancements
+
+Real biometric hardware integration
+
+Hardware Security Module (HSM) for key storage
+
+Zero-knowledge proof-based verification
+
+National-scale distributed deployment
